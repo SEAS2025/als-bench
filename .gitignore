@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.cursor
+coverage
+tsconfig.tsbuildinfo
+data/study-snapshot.json
+.env*
+npm-debug.log*
+*.log
+out
+dist
+.DS_Store

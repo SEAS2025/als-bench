@@ -1,0 +1,52 @@
+# Production pack for hostname aimainframe (Cisco HX240c M4) or a Linux laptop.
+# Binds 0.0.0.0:4317. Prefer repo-root docker-compose.yml; this file builds from parent.
+# One-command: ./deploy/install-aimainframe.sh
+name: als-bench
+
+services:
+  desk:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: als-bench:local
+    hostname: aimainframe
+    restart: unless-stopped
+    ports:
+      - "4317:4317"
+    environment:
+      HOSTNAME: "0.0.0.0"
+      PORT: "4317"
+      ALS_NODE_NAME: "${ALS_NODE_NAME:-aimainframe}"
+      STUDY_SNAPSHOT_PATH: /var/lib/als-bench/study-snapshot.json
+    volumes:
+      - als-study-data:/var/lib/als-bench
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4317/api/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 8
+      start_period: 40s
+
+  snapshot:
+    image: als-bench:local
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    hostname: aimainframe
+    profiles: ["tools"]
+    environment:
+      ALS_NODE_NAME: "${ALS_NODE_NAME:-aimainframe}"
+      STUDY_SNAPSHOT_PATH: /var/lib/als-bench/study-snapshot.json
+    volumes:
+      - als-study-data:/var/lib/als-bench
+    entrypoint: ["node", "/app/scripts/snapshot-als-study.mjs"]
+    restart: "no"
+
+volumes:
+  als-study-data:

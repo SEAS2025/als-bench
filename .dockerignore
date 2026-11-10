@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+.cursor
+coverage
+*.md
+tsconfig.tsbuildinfo
+data/study-snapshot.json
+.env*
+npm-debug.log*

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "title": "ALS first study snapshot",
+  "generatedAt": "2026-01-01T00:00:00.000Z",
+  "hostname": "aimainframe",
+  "disclaimer": "Computational research snapshot for amyotrophic lateral sclerosis. Not medical advice, a diagnosis, or a treatment recommendation.",
+  "sources": {
+    "openTargets": { "ok": false, "error": "committed sample" },
+    "trials": { "ok": false, "error": "committed sample" },
+    "pubmed": {
+      "ok": false,
+      "error": "committed sample",
+      "query": "amyotrophic lateral sclerosis[Title/Abstract] AND (\"2024\"[Date - Publication] : \"3000\"[Date - Publication])"
+    }
+  },
+  "openTargets": {
+    "diseaseId": "MONDO_0004976",
+    "topTargets": [
+      { "symbol": "SOD1", "score": 0.888 },
+      { "symbol": "TARDBP", "score": 0.85 },
+      { "symbol": "FUS", "score": 0.843 },
+      { "symbol": "UBQLN2", "score": 0.834 },
+      { "symbol": "TBK1", "score": 0.831 },
+      { "symbol": "SQSTM1", "score": 0.818 },
+      { "symbol": "OPTN", "score": 0.784 },
+      { "symbol": "KIF5A", "score": 0.723 },
+      { "symbol": "ATXN2", "score": 0.683 },
+      { "symbol": "C9orf72", "score": 0.663 },
+      { "symbol": "STMN2", "score": 0.42 },
+      { "symbol": "NEK1", "score": 0.4 }
+    ],
+    "curatedScores": {
+      "C9orf72": 0.663,
+      "SOD1": 0.888,
+      "TARDBP": 0.85,
+      "FUS": 0.843,
+      "TBK1": 0.831,
+      "OPTN": 0.784,
+      "SQSTM1": 0.818,
+      "UBQLN2": 0.834,
+      "KIF5A": 0.723,
+      "ATXN2": 0.683,
+      "NEK1": 0.4,
+      "STMN2": 0.42
+    }
+  },
+  "trials": [
+    {
+      "nctId": "NCT04856982",
+      "title": "Tofersen in clinically presymptomatic adults with a confirmed SOD1 mutation (ATLAS)",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "phases": ["PHASE3"],
+      "startDate": "2021-05-17",
+      "sponsor": "Biogen",
+      "summary": "Asks whether Qalsody can delay symptom onset in SOD1 mutation carriers, using NfL as an early-injury marker.",
+      "url": "https://clinicaltrials.gov/study/NCT04856982"
+    },
+    {
+      "nctId": "NCT07259980",
+      "title": "Long-term safety of tofersen in people with SOD1-ALS",
+      "status": "RECRUITING",
+      "phases": [],
+      "startDate": "2026-01-02",
+      "sponsor": "Biogen",
+      "summary": "Observational registry of SOD1-ALS through Precision-ALS and the ALS/MND Natural History Consortium.",
+      "url": "https://clinicaltrials.gov/study/NCT07259980"
+    },
+    {
+      "nctId": "NCT07294144",
+      "title": "Tofersen in non-SOD1 ALS",
+      "status": "RECRUITING",
+      "phases": ["PHASE2"],
+      "startDate": "2025-12-29",
+      "sponsor": "Investigator-initiated",
+      "summary": "Tests whether SOD1 lowering helps outside SOD1-ALS. Genetically this is a high-risk question; watch it, do not assume it generalizes.",
+      "url": "https://clinicaltrials.gov/study/NCT07294144"
+    }
+  ],
+  "papers": {
+    "query": "amyotrophic lateral sclerosis[Title/Abstract] AND (\"2024\"[Date - Publication] : \"3000\"[Date - Publication])",
+    "items": [
+      {
+        "pmid": "41140053",
+        "title": "Diagnostic and Prognostic Value of Blood and Cerebrospinal Fluid Biomarkers in Amyotrophic Lateral Sclerosis: A Systematic Review and Meta-Analysis",
+        "journal": "European Journal of Neurology",
+        "pubDate": "2025 Oct",
+        "authors": "Obara K et al.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41140053/"
+      },
+      {
+        "pmid": "sample-proact",
+        "title": "A meaningful prediction of functional decline in amyotrophic lateral sclerosis based on multi-event survival analysis",
+        "journal": "PLOS ONE",
+        "pubDate": "2025",
+        "authors": "Lillelund CM et al.",
+        "url": "https://doi.org/10.1371/journal.pone.0336476"
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+[Unit]
+Description=ALS research desk (aimainframe)
+Documentation=file:///opt/als-bench/README.md
+After=docker.service network-online.target
+Requires=docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/als-bench
+Environment=ALS_NODE_NAME=aimainframe
+ExecStart=/usr/bin/docker compose up -d --remove-orphans --build desk
+ExecStop=/usr/bin/docker compose down
+TimeoutStartSec=0
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh the ALS first study snapshot
+After=als-bench.service docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/als-bench
+Environment=ALS_NODE_NAME=aimainframe
+ExecStart=/usr/bin/docker compose --profile tools run --rm snapshot
